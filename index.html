@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Çiçek Mektubu</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background:linear-gradient(135deg,#ffe6f0,#fff5cc);
+    font-family:Arial, Helvetica, sans-serif;
+    text-align:center;
+}
+
+.mektup{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    font-size:24px;
+    margin-bottom:30px;
+}
+
+button{
+    padding:15px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+    transition:0.3s;
+    margin:10px;
+}
+
+#evet{
+    background:#ff66a3;
+    color:white;
+}
+
+#hayir{
+    background:#66ccff;
+    color:white;
+}
+
+#sonuc{
+    margin-top:30px;
+    font-size:22px;
+    display:none;
+}
+
+.kedi{
+    font-size:80px;
+    margin-top:15px;
+    animation:salla 1s infinite alternate;
+}
+
+@keyframes salla{
+    from{transform:translateX(-10px);}
+    to{transform:translateX(10px);}
+}
+</style>
+</head>
+
+<body>
+
+<div id="soru" class="mektup">
+    💌 Bugün hiç çiçek aldın mı?
+</div>
+
+<div id="butonlar">
+    <button id="evet">Evet</button>
+    <button id="hayir">Hayır</button>
+</div>
+
+<div id="sonuc">
+    🌸 Bu çiçek şeydama! 🌸
+    <div class="kedi">🐱🌹</div>
+</div>
+
+<script>
+let hayirButon = document.getElementById("hayir");
+let evetButon = document.getElementById("evet");
+let sonuc = document.getElementById("sonuc");
+let soru = document.getElementById("soru");
+let butonlar = document.getElementById("butonlar");
+
+let boyut = 1;
+
+evetButon.addEventListener("click", function(){
+    boyut += 0.2;
+    hayirButon.style.transform = "scale(" + boyut + ")";
+});
+
+hayirButon.addEventListener("click", function(){
+    soru.style.display = "none";
+    butonlar.style.display = "none";
+    sonuc.style.display = "block";
+});
+</script>
+
+</body>
+</html>
